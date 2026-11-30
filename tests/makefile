@@ -7,7 +7,8 @@ MLX					= $(MLX_DIR)/libmlx_Linux.a
 
 # IMPORTANTE: Garanta que nenhum desses arquivos tenha uma função main()
 C_FILES			= ../src/window/close_window.c \
-					../src/parser/checker/check_extention.c \
+					../src/window/movement.c \
+					../src/parser/checker/check_extension.c \
 					../src/parser/checker/check_line.c \
 					../src/parser/checker/check_ambience.c \
 					../src/parser/checker/check_camera.c \
@@ -57,7 +58,7 @@ HEADERS			= -I. -I$(LIBFT_DIR) -I$(TEST_DIR) -I..
 							# Tests section
 							TEST_DIR		= ./
 							TEST_SRCS		= $(TEST_DIR)/test-close_window.c \
-												$(TEST_DIR)/test-check_extention.c \
+												$(TEST_DIR)/test-check_extension.c \
 												$(TEST_DIR)/test-check_ambience.c \
 												$(TEST_DIR)/test-check_camera.c \
 												$(TEST_DIR)/test-check_light.c \
@@ -83,7 +84,8 @@ HEADERS			= -I. -I$(LIBFT_DIR) -I$(TEST_DIR) -I..
 												$(TEST_DIR)/test-render_cylinder.c \
 												$(TEST_DIR)/test-shadow.c \
 												$(TEST_DIR)/test-light.c \
-												$(TEST_DIR)/test-light_utils.c
+												$(TEST_DIR)/test-light_utils.c \
+												$(TEST_DIR)/test-movement.c
 
 TEST_BINS		= $(TEST_SRCS:.c=.out)
 REPORT_LOG	= test_report.log
