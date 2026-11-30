@@ -15,8 +15,9 @@ LIBS		= -L./lib/libft -lft -L$(MLX_DIR) -lmlx -lXext -lX11 -lm
 # Source files
 SRC_FILES	= main.c \
 				window/init_window.c \
+				window/movement.c \
 				window/close_window.c \
-				parser/checker/check_extention.c \
+				parser/checker/check_extension.c \
 				parser/checker/check_line.c \
 				parser/checker/check_ambience.c \
 				parser/checker/check_camera.c \
