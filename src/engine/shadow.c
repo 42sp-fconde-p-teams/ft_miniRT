@@ -6,7 +6,7 @@
 /*   By: thfernan <thfernan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 17:08:51 by thfernan          #+#    #+#             */
-/*   Updated: 2026/11/22 20:43:47 by thfernan         ###   ########.fr       */
+/*   Updated: 2026/11/29 23:12:23 by thfernan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,8 @@ t_rgb	shade_hit(t_mlx_wrap *wrap, t_hit *hit)
 	distance = vec3_length(light_dir);
 	light_dir = vec3_normalize(light_dir);
 	color = get_object_color(hit);
-	if (is_in_shadow(wrap->scene, hit->point, light_dir, distance) == EXIT_SUCCESS)
+	if (is_in_shadow(wrap->scene, hit->point,
+			light_dir, distance) == EXIT_SUCCESS)
 		result = compute_ambient(wrap, color);
 	else
 		result = compute_lighting(wrap, color, hit->point, hit->normal);
@@ -38,7 +39,7 @@ int	is_in_shadow(t_scene *scene, t_vec3 hit_point, t_vec3 light_dir,
 	t_ray	shadow_ray;
 	t_hit	shadow_hit;
 
-	shadow_ray.origin = vec3_add(hit_point, vec3_mul(light_dir, EPSILON));
+	shadow_ray.origin = vec3_add(hit_point, vec3_mul(light_dir, 1e-4));
 	shadow_ray.direction = light_dir;
 	shadow_hit.t = distance_to_light;
 	shadow_hit.object = NULL;
