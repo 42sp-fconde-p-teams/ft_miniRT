@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   check_extention.c                                  :+:      :+:    :+:   */
+/*   check_extension.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: thfernan <thfernan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/06 18:46:02 by fconde-p          #+#    #+#             */
-/*   Updated: 2026/09/26 18:18:09 by thfernan         ###   ########.fr       */
+/*   Updated: 2026/11/28 12:08:35 by thfernan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ static int	is_null(char *file_name)
 	return (EXIT_FAILURE);
 }
 
-int	check_extention(char *file_name)
+int	check_extension(char *file_name)
 {
 	int		ext_ending;
 	char	*str;
