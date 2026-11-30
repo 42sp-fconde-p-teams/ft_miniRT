@@ -6,7 +6,7 @@
 /*   By: thfernan <thfernan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/16 23:43:22 by thfernan          #+#    #+#             */
-/*   Updated: 2026/09/26 17:08:35 by thfernan         ###   ########.fr       */
+/*   Updated: 2026/11/28 11:41:23 by thfernan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ t_ray	ray(t_vec3 origin, t_vec3 direction)
 
 // Picks a "world up" that is NOT parallel to the camera forward.
 // Parallel vectors would make the cross product zero and break the basis.
-static t_vec3	pick_world_up(t_vec3 forward)
+t_vec3	pick_world_up(t_vec3 forward)
 {
 	t_vec3	world_up;
 
@@ -34,7 +34,7 @@ static t_vec3	pick_world_up(t_vec3 forward)
 }
 
 // Builds the camera orthonormal basis: right, up, forward.
-static void	compute_camera_basis(t_camera cam, t_camera_basis *basis)
+void	compute_camera_basis(t_camera cam, t_camera_basis *basis)
 {
 	t_vec3	world_up;
 
