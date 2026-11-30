@@ -6,7 +6,7 @@
 /*   By: thfernan <thfernan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/12 13:03:49 by fconde-p          #+#    #+#             */
-/*   Updated: 2026/11/18 14:50:36 by thfernan         ###   ########.fr       */
+/*   Updated: 2026/11/28 12:09:08 by thfernan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,9 @@
 
 static int	deal_with_ext_err(char *file)
 {
-	if (check_extention(file) == EXIT_FAILURE)
+	if (check_extension(file) == EXIT_FAILURE)
 	{
-		printf("Error\nFile extention must be \".rt\"!\n");
+		printf("Error\nFile extension must be \".rt\"!\n");
 		return (EXIT_FAILURE);
 	}
 	return (EXIT_SUCCESS);
