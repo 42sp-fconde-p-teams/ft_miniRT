@@ -6,7 +6,7 @@
 /*   By: fconde-p <fconde-p@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 22:02:16 by fconde-p          #+#    #+#             */
-/*   Updated: 2026/09/13 16:28:54 by fconde-p         ###   ########.fr       */
+/*   Updated: 2026/11/30 20:41:48 by fconde-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,7 @@ int	check_line(char **split_line, t_scene *scene)
 		return (EXIT_SUCCESS);
 	else
 	{
-		printf("ERROR\nInvalid input parameters!\n");
+		printf("Error\nInvalid input parameters!\n");
 		return (EXIT_FAILURE);
 	}
 }
