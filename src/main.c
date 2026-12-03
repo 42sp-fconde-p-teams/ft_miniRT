@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: thfernan <thfernan@student.42.fr>          +#+  +:+       +#+        */
+/*   By: fconde-p <fconde-p@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/25 20:37:58 by fconde-p          #+#    #+#             */
-/*   Updated: 2026/11/29 23:14:24 by thfernan         ###   ########.fr       */
+/*   Updated: 2026/11/30 21:15:08 by fconde-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,6 @@ int	main(int ac, char **av)
 	if (read_file(av[1], &scene) == EXIT_FAILURE)
 	{
 		free_scene(&scene);
-		printf("CHECKPOINT\n");
 		return (EXIT_FAILURE);
 	}
 	if (init_window(&scene, &wrap) == EXIT_FAILURE)
