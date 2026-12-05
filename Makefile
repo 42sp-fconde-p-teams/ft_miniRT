@@ -66,6 +66,7 @@ OBJS		= $(addprefix $(OBJ_DIR)/, $(SRC_FILES:.c=.o))
 # Colors
 GREEN		= \033[0;32m
 RED			= \033[0;31m
+BLUE		= \033[0;34m
 RESET		= \033[0m
 
 all: $(NAME)
@@ -76,8 +77,14 @@ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 	@echo "$(GREEN)Compiled: $<$(RESET)"
 
 $(NAME): $(OBJS)
-	@make -C $(LIBFT_DIR)
-	@make -C $(MLX_DIR)
+	@if [ ! -f $(LIBFT_DIR)/libft.a ]; then \
+		echo "$(BLUE)Building libft...$(RESET)"; \
+		$(MAKE) -s -C $(LIBFT_DIR); \
+	fi
+	@if [ ! -f $(MLX_DIR)/libmlx.a ]; then \
+		echo "$(BLUE)Building minilibx...$(RESET)"; \
+		$(MAKE) -s -C $(MLX_DIR) > /dev/null; \
+	fi
 	@$(CC) $(CFLAGS) $(OBJS) $(LIBS) -o $(NAME)
 	@echo "$(GREEN)✓ FT_miniRT compiled successfully!$(RESET)"
 
@@ -85,14 +92,14 @@ unit-tests:
 	@$(MAKE) -C ./tests
 
 clean:
-	@make -C $(LIBFT_DIR) clean
-	@make -C $(MLX_DIR) clean
+	@$(MAKE) -s --no-print-directory -C $(LIBFT_DIR) clean
+	@$(MAKE) -s --no-print-directory -C $(MLX_DIR) clean > /dev/null
 	@rm -rf $(OBJ_DIR)
-	@$(MAKE) clean -C ./tests
+	@$(MAKE) -s --no-print-directory clean -C ./tests
 	@echo "$(RED)Object files removed$(RESET)"
 
 fclean: clean
-	@make -C $(LIBFT_DIR) fclean
+	@make -s --no-print-directory -C $(LIBFT_DIR) fclean
 	@rm -f $(NAME)
 	@rm -rf ./test/test_report.log
 	@$(MAKE) fclean -C ./tests
